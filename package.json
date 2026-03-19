@@ -1,0 +1,29 @@
+{
+  "name": "lexenlogos",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "api",
+    "web",
+    "admin"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w api",
+    "dev:web": "npm run dev -w web",
+    "dev:admin": "npm run dev -w admin",
+    "dev": "concurrently -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "build": "npm run build -w @lexenlogos/shared && npm run build -w api && npm run build -w web && npm run build -w admin",
+    "lint": "eslint . --ext .ts,.tsx",
+    "db:migrate": "npm run db:migrate -w api",
+    "db:migrate:dev": "npm run db:migrate:dev -w api",
+    "db:seed": "npm run db:seed -w api",
+    "db:studio": "npm run db:studio -w api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
